@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        /* Mobile Menu Toggle - Modern Soft UI */
+        .menu-toggle {
+            display: block;
+            background: linear-gradient(145deg, #3d6b26, #2d5016);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle::before {
+            content: "☰ ";
+            font-weight: bold;
+        }
+        
+        .menu-toggle.active::before {
+            content: "✕ ";
+        }
+        
+        .menu-toggle:active {
+            transform: scale(0.98);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* Menu - Modern styling */
+        .menu {
+            background: linear-gradient(145deg, #3d6b26, #2d5016);
+            padding: 0;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .menu.active {
+            display: flex;
+        }
+        
+        .menu a {
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            display: block;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 16px;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .menu a:hover, .menu a:active {
+            background: rgba(255,255,255,0.15);
+            padding-left: 28px;
+        }
+        
+        /* User Display - Mobile */
+        #userDisplay {
+            position: relative;
+            color: white;
+            font-weight: 600;
+            padding: 16px 22px;
+            background: rgba(26, 48, 9, 0.6);
+            display: none;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        #userDisplay.visible {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Desktop Menu */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 12px;
+                gap: 8px;
+            }
+            
+            .menu a {
+                border-radius: 25px;
+                margin: 0;
+                border-bottom: none;
+                width: auto;
+                display: inline-flex;
+                padding: 12px 20px;
+                background: rgba(255,255,255,0.1);
+                backdrop-filter: blur(10px);
+            }
+            
+            .menu a:hover {
+                background: rgba(255,255,255,0.2);
+                transform: translateY(-2px);
+                padding-left: 20px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+            
+            /* User Display - Desktop: kasama sa menu bar */
+            #userDisplay {
+                display: none;
+                position: static;
+                right: auto;
+                top: auto;
+                background: rgba(255,255,255,0.15);
+                backdrop-filter: blur(10px);
+                padding: 10px 18px;
+                border-radius: 20px;
+                border: 1px solid rgba(255,255,255,0.2);
+                order: 99; /* LAST sa menu */
+                margin: 0;
+            }
+            
+            #userDisplay.visible {
+                display: inline-flex;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" id="menuToggle">Menu</button>
+
+    <!-- Menu -->
+    <div class="menu" id="mainMenu">
+        <a href="index.html">🏠 HOME</a>
+        <a href="services.html">📋 MGA SERBISYO</a>
+        <a href="announcements.html">📢 BALITA</a>
+        <a href="status.html" onclick="return checkLogin(event)">📊 STATUS</a>
+        <a href="request.html" onclick="return checkLogin(event)">📝 REQUEST</a>
+        
+        <!-- USER DISPLAY (visible when logged in) -->
+        <span id="userDisplay">
+            👤 <span id="navUserName"></span>
+        </span>
+        
+        <!-- LOGIN BUTTON (visible when NOT logged in) -->
+        <a href="login.html" id="btnLogin">🔐 LOGIN</a>
+        
+        <!-- LOGOUT BUTTON (visible when logged in) -->
+        <a href="#" onclick="logout()" id="btnLogout" style="display:none;">🚪 LOGOUT</a>
+    </div>
+
+</body>
+</html>

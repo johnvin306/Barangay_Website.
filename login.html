@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Login - Barangay Piti piw piw wiw wiw</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: clamp(16px, 4vw, 18px);
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            margin: 0;
+            padding: clamp(20px, 5vw, 30px);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #2d5016;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(16px, 4vw, 18px);
+            min-height: 44px;
+            padding: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #1b4332;
+            transform: translateX(-5px);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 24px;
+            padding: clamp(30px, 6vw, 40px);
+            margin-bottom: 20px;
+            width: 100%;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.1),
+                0 8px 25px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1b4332;
+            font-size: clamp(26px, 6vw, 32px);
+            margin-bottom: 8px;
+            word-wrap: break-word;
+            font-weight: 700;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #40916c;
+            font-size: clamp(20px, 5vw, 24px);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            margin-bottom: clamp(20px, 4vw, 25px);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: clamp(15px, 3.8vw, 16px);
+            color: #2c3e2c;
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: clamp(14px, 3.5vw, 16px);
+            font-size: clamp(16px, 4vw, 18px);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            box-sizing: border-box;
+            min-height: 52px;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #40916c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            cursor: pointer;
+            font-size: clamp(14px, 3.5vw, 16px);
+            min-height: 44px;
+            color: #555;
+        }
+        
+        .checkbox-label input {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            margin: 0;
+            accent-color: #40916c;
+            cursor: pointer;
+        }
+        
+        button {
+            width: 100%;
+            padding: clamp(16px, 4.5vw, 18px);
+            font-size: clamp(18px, 4.5vw, 20px);
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            min-height: 56px;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+        }
+        
+        .btn-login:hover {
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-register:hover {
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-forgot {
+            background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+        }
+        
+        .btn-forgot:hover {
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: clamp(20px, 4vw, 25px);
+        }
+        
+        .links a {
+            color: #40916c;
+            text-decoration: none;
+            font-size: clamp(15px, 3.8vw, 16px);
+            display: block;
+            margin: 14px 0;
+            font-weight: 600;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .links a:hover {
+            color: #2d6a4f;
+            background: rgba(64, 145, 108, 0.1);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: none;
+            border-left: 4px solid #2196F3;
+            padding: clamp(15px, 3.5vw, 18px);
+            margin-bottom: clamp(20px, 4vw, 25px);
+            border-radius: 12px;
+            font-size: clamp(14px, 3.5vw, 16px);
+            color: #1565c0;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: none;
+            border-left: 4px solid #28a745;
+            padding: clamp(15px, 3.5vw, 18px);
+            margin-bottom: clamp(20px, 4vw, 25px);
+            border-radius: 12px;
+            font-size: clamp(14px, 3.5vw, 16px);
+            color: #155724;
+        }
+        
+        .code-box {
+            background: linear-gradient(135deg, #1b4332 0%, #2d5016 100%);
+            color: white;
+            padding: clamp(20px, 4vw, 25px);
+            text-align: center;
+            font-size: clamp(32px, 7vw, 36px);
+            font-weight: 700;
+            letter-spacing: clamp(6px, 2vw, 10px);
+            border-radius: 12px;
+            margin: 20px 0;
+            word-break: break-all;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: clamp(14px, 3.5vw, 15px);
+            margin-top: clamp(25px, 5vw, 35px);
+            padding: 20px 0;
+        }
+        
+        hr {
+            margin: clamp(20px, 4vw, 25px) 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+        }
+        
+        /* Improve touch targets on mobile */
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+                padding: 25px;
+            }
+            
+            input, button {
+                font-size: 16px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Bumalik sa Home</a>
+    
+    <!-- LOGIN BOX -->
+    <div id="loginBox" class="card">
+        <h1>👴👵 Senior Citizen Portal</h1>
+        <h2>Mag-Login</h2>
+        
+        <form onsubmit="return login(event)">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Inyong username" required autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Inyong password" required autocomplete="current-password">
+            </div>
+            
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('password')">
+                Ipakita ang Password
+            </label>
+            
+            <button type="submit" class="btn-login">🔐 MAG-LOGIN</button>
+        </form>
+        
+        <div class="links">
+            <a href="#" onclick="showBox('registerBox')">📝 Wala pang account? Mag-register</a>
+            <a href="#" onclick="showBox('forgotBox')">🔑 Nakalimutan ang Password?</a>
+        </div>
+    </div>
+
+    <!-- REGISTER BOX -->
+    <div id="registerBox" class="card hidden">
+        <h1>👴👵 Mag-Register</h1>
+        <h2>Gumawa ng Bagong Account</h2>
+        
+        <div class="info-box">
+            <strong>Paalala:</strong> Dapat 60 years old pataas para makapag-register.
+        </div>
+        
+        <form onsubmit="return register(event)">
+            <div class="input-group">
+                <label>Username <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regUser" placeholder="Pumili ng username" required autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+                <label>Password <span style="color: #e76f51;">*</span></label>
+                <input type="password" id="regPass" placeholder="Min. 6 characters" required autocomplete="new-password">
+            </div>
+            
+            <div class="input-group">
+                <label>Ulitin ang Password <span style="color: #e76f51;">*</span></label>
+                <input type="password" id="regConfirm" placeholder="I-type ulit" required autocomplete="new-password">
+            </div>
+            
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('regPass');togglePass('regConfirm')">
+                Ipakita ang mga Password
+            </label>
+            
+            <hr>
+            
+            <div class="input-group">
+                <label>Buong Pangalan <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regName" placeholder="Halimbawa: Juan Dela Cruz" required autocomplete="name">
+            </div>
+            
+            <div class="input-group">
+                <label>Edad (Age) <span style="color: #e76f51;">*</span></label>
+                <input type="number" id="regAge" placeholder="Dapat 60 pataas" min="60" required inputmode="numeric">
+            </div>
+            
+            <div class="input-group">
+                <label>Tirahan (Address) <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regAddress" placeholder="Barangay, Bayan, Lalawigan" required autocomplete="street-address">
+            </div>
+            
+            <div class="input-group">
+                <label>Senior Citizen ID Number <span style="color: #e76f51;">*</span></label>
+                <input type="text" id="regSeniorId" placeholder="OSCA ID Number" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Email Address <span style="color: #e76f51;">*</span></label>
+                <input type="email" id="regEmail" placeholder="Para sa password recovery" required autocomplete="email">
+            </div>
+            
+            <button type="submit" class="btn-register">✨ MAG-REGISTER</button>
+        </form>
+        
+        <div class="links">
+            <a href="#" onclick="showBox('loginBox')">← May account na? Mag-login</a>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD - STEP 1 -->
+    <div id="forgotBox" class="card hidden">
+        <h1>🔑 Nakalimutan ang Password</h1>
+        <h2>Step 1: Ilagay ang Email</h2>
+        
+        <div class="info-box">
+            Ilagay ang email na ginamit nyo nung nag-register.
+        </div>
+        
+        <form onsubmit="return forgotPassword(event)">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="forgotEmail" placeholder="Inyong email" required autocomplete="email">
+            </div>
+            
+            <button type="submit" class="btn-forgot">📨 PADALHAN NG CODE</button>
+        </form>
+        
+        <div class="links">
+            <a href="#" onclick="showBox('loginBox')">← Bumalik sa Login</a>
+        </div>
+    </div>
+
+    <!-- VERIFY CODE - STEP 2 -->
+    <div id="verifyBox" class="card hidden">
+        <h1>📧 Verify Code</h1>
+        <h2>Step 2: Ilagay ang Code</h2>
+        
+        <div class="success-box">
+            ✅ Nagsend na kami ng code sa inyong email!
+        </div>
+        
+        <div class="code-box" id="displayCode">000000</div>
+        
+        <form onsubmit="return verifyCode(event)">
+            <div class="input-group">
+                <label>Ilagay ang 6-Digit Code</label>
+                <input type="text" id="enteredCode" placeholder="000000" maxlength="6" required inputmode="numeric">
+            </div>
+            
+            <button type="submit" class="btn-register">✅ VERIFY</button>
+        </form>
+        
+        <div class="links">
+            <a href="#" onclick="showBox('forgotBox')">← Hindi nakatanggap? I-resend</a>
+        </div>
+    </div>
+
+    <!-- RESET PASSWORD - STEP 3 -->
+    <div id="resetBox" class="card hidden">
+        <h1>🔄 Bagong Password</h1>
+        <h2>Step 3: Gumawa ng Bagong Password</h2>
+        
+        <div class="success-box">
+            ✅ Verified na! Pwede na kayong gumawa ng bagong password.
+        </div>
+        
+        <form onsubmit="return resetPassword(event)">
+            <div class="input-group">
+                <label>Bagong Password</label>
+                <input type="password" id="newPass" placeholder="Min. 6 characters" required autocomplete="new-password">
+            </div>
+            
+            <div class="input-group">
+                <label>Ulitin ang Bagong Password</label>
+                <input type="password" id="confirmNewPass" placeholder="I-type ulit" required autocomplete="new-password">
+            </div>
+            
+            <label class="checkbox-label">
+                <input type="checkbox" onclick="togglePass('newPass');togglePass('confirmNewPass')">
+                Ipakita ang mga Password
+            </label>
+            
+            <button type="submit" class="btn-login">💾 I-SAVE ANG BAGONG PASSWORD</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Barangay Piti piw piw wiw wiw</p>
+        <p>Captain: Aguilar, Rayver D.C.</p>
+    </div>
+</div>
+
+<script>
+    // Check kung may redirect parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirectPage = urlParams.get('redirect') || 'index.html';
+    
+    function showBox(boxId) {
+        // Hide all boxes
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('registerBox').classList.add('hidden');
+        document.getElementById('forgotBox').classList.add('hidden');
+        document.getElementById('verifyBox').classList.add('hidden');
+        document.getElementById('resetBox').classList.add('hidden');
+        
+        // Show selected box
+        document.getElementById(boxId).classList.remove('hidden');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function togglePass(id) {
+        const input = document.getElementById(id);
+        input.type = input.type === 'password' ? 'text' : 'password';
+    }
+    
+    function login(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        // Check if user exists
+        if (localStorage.user === username && localStorage.pass === password) {
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('currentUser', username);
+            alert('✅ Login Successful!\\n\\nWelcome, ' + localStorage.fullname + '!');
+            window.location.href = redirectPage;
+        } else {
+            alert('❌ Mali ang Username o Password!\\n\\nSubukan ulit o mag-register kung wala pang account.');
+        }
+        return false;
+    }
+    
+    function register(e) {
+        e.preventDefault();
+        const pass = document.getElementById('regPass').value;
+        const confirm = document.getElementById('regConfirm').value;
+        const age = parseInt(document.getElementById('regAge').value);
+        
+        // Check password match
+        if (pass !== confirm) {
+            alert('❌ Hindi magkapareho ang mga password!');
+            return false;
+        }
+        
+        // Check password length
+        if (pass.length < 6) {
+            alert('❌ Dapat 6 characters pataas ang password!');
+            return false;
+        }
+        
+        // Check age
+        if (age < 60) {
+            alert('❌ Dapat 60 years old pataas para maging Senior Citizen!');
+            return false;
+        }
+        
+        // Save to localStorage
+        localStorage.user = document.getElementById('regUser').value;
+        localStorage.pass = pass;
+        localStorage.fullname = document.getElementById('regName').value;
+        localStorage.age = age;
+        localStorage.address = document.getElementById('regAddress').value;
+        localStorage.seniorid = document.getElementById('regSeniorId').value;
+        localStorage.email = document.getElementById('regEmail').value;
+        
+        alert('✅ Registered Successfully!\\n\\nPangalan: ' + localStorage.fullname + '\\nSenior ID: ' + localStorage.seniorid + '\\n\\nPwede na kayong mag-login!');
+        showBox('loginBox');
+        return false;
+    }
+    
+    function forgotPassword(e) {
+        e.preventDefault();
+        const email = document.getElementById('forgotEmail').value;
+        
+        // Check if email exists
+        if (!localStorage.email) {
+            alert('❌ Walang nakitang account! Mag-register muna.');
+            return false;
+        }
+        if (localStorage.email !== email) {
+            alert('❌ Hindi tugma ang email sa records namin!');
+            return false;
+        }
+        
+        // Generate code
+        const code = Math.floor(100000 + Math.random() * 900000);
+        localStorage.verificationCode = code;
+        
+        // Show code (in real app, this would be sent via email)
+        document.getElementById('displayCode').textContent = code;
+        showBox('verifyBox');
+        
+        alert('📧 Nagsend na kami ng verification code sa ' + email);
+        return false;
+    }
+    
+    function verifyCode(e) {
+        e.preventDefault();
+        const code = document.getElementById('enteredCode').value;
+        
+        if (code !== localStorage.verificationCode) {
+            alert('❌ Mali ang code! Subukan ulit.');
+            return false;
+        }
+        
+        alert('✅ Verified na!');
+        showBox('resetBox');
+        return false;
+    }
+    
+    function resetPassword(e) {
+        e.preventDefault();
+        const newPass = document.getElementById('newPass').value;
+        const confirm = document.getElementById('confirmNewPass').value;
+        
+        if (newPass !== confirm) {
+            alert('❌ Hindi magkapareho ang mga password!');
+            return false;
+        }
+        if (newPass.length < 6) {
+            alert('❌ Dapat 6 characters pataas ang password!');
+            return false;
+        }
+        
+        localStorage.pass = newPass;
+        localStorage.removeItem('verificationCode');
+        
+        alert('✅ Na-reset na ang password!\\n\\nPwede na kayong mag-login gamit ang bagong password.');
+        showBox('loginBox');
+        return false;
+    }
+</script>
+
+</body>
+</html>
